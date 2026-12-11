@@ -1,0 +1,22 @@
+services:
+  todo:
+    build:
+      context: .
+      dockerfile: todo_app/Dockerfile
+    ports:
+      - "8000:80"
+    volumes:
+      - todo_data:/app/data
+  shorturl:
+    build:
+      context: .
+      dockerfile: shorturl_app/Dockerfile
+    ports:
+      - "8001:80"
+    volumes:
+      - shorturl_data:/app/data
+volumes:
+  todo_data:
+    name: todo_data
+  shorturl_data:
+    name: shorturl_data
